@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme - ANDE Institutional Colors */
+    --background: 0 0% 97%; /* #F8F8F8 - Slightly off-white */
+    --foreground: 0 0% 22%; /* #393939 - Dark gray */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 22%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 22%;
+
+    --primary: 217 68% 43%; /* #2455B8 - ANDE Blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 266 100% 82%; /* #BFA4FF - Lavender */
+    --secondary-foreground: 0 0% 22%;
+
+    --muted: 0 0% 96%; /* #F4F4F4 - Light gray */
+    --muted-foreground: 0 0% 40%; /* #666666 - Better contrast */
+
+    --accent: 36 100% 56%; /* #FF9F1C - Orange */
+    --accent-foreground: 0 0% 22%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 217 68% 43%; /* ANDE Blue */
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark theme - Vibrant with good contrast */
+    --background: 220 20% 10%; /* #141821 - Rich dark blue */
+    --foreground: 0 0% 95%; /* #F2F2F2 - Bright white */
+
+    --card: 220 20% 13%; /* #1a1f2e - Slightly lighter */
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 20% 13%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 217 91% 65%; /* Brighter blue for dark mode */
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 266 80% 70%; /* Lavender - lighter for dark */
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 220 15% 20%; /* #2a303d */
+    --muted-foreground: 0 0% 70%; /* #B3B3B3 - Good contrast! */
+
+    --accent: 36 100% 56%; /* Orange stays vibrant */
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 217 91% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(203 213 225) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(203 213 225);
+    border-radius: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(148 163 184);
+  }
+
+  .dark .scrollbar-thin {
+    scrollbar-color: rgb(51 65 85) transparent;
+  }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(51 65 85);
+  }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(71 85 105);
+  }
+}
+
+/* Loading animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    to right,
+    #f6f7f8 0%,
+    #edeef1 20%,
+    #f6f7f8 40%,
+    #f6f7f8 100%
+  );
+  background-size: 1000px 100%;
+}
+
+.dark .animate-shimmer {
+  background: linear-gradient(
+    to right,
+    #1e293b 0%,
+    #334155 20%,
+    #1e293b 40%,
+    #1e293b 100%
+  );
+}
+
+/* Code block styling */
+code {
+  @apply rounded bg-muted px-1.5 py-0.5 font-mono text-sm;
+}
+
+pre code {
+  @apply block overflow-x-auto p-4;
+}
+
+/* Link hover effect */
+.link-hover {
+  @apply transition-colors hover:text-primary;
+}
+
+/* Card hover effect */
+.card-hover {
+  @apply transition-all hover:shadow-lg;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+}
+
+/* Status badges */
+.status-success {
+  @apply bg-green-100 text-green-700 dark:bg-green-900/20 dark:text-green-400;
+}
+
+.status-error {
+  @apply bg-red-100 text-red-700 dark:bg-red-900/20 dark:text-red-400;
+}
+
+.status-pending {
+  @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-900/20 dark:text-yellow-400;
+}
+
+/* Responsive container */
+.container-custom {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Real-time feed animations */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out forwards;
+}
+
+/* Optimize paint performance */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+/* Disable transitions during theme switch to prevent flash */
+.disable-transitions * {
+  transition: none !important;
+}
+
+/* Better focus states for accessibility */
+:focus-visible {
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+}
+
+/* Skeleton loading pulse */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Performance optimized scrolling */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
